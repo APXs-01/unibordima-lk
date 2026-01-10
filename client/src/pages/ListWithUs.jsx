@@ -6,19 +6,27 @@ const ListWithUs = () => {
   const steps = [
     {
       title: 'Contact Our Team',
-      description: 'Reach out via WhatsApp, email, or phone with your property details'
+      subTitle: 'අපේ ටීම් එකට කතා කරන්න',
+      description: 'Reach out via WhatsApp, email, or phone with your property details',
+      subDescription: 'ඔබගේ දේපල විස්තර WhatsApp, email හෝ phone එකෙන් අපට කියන්න'
     },
     {
       title: 'Share Property Details',
-      description: 'Provide photos, location (coordinates), rent amount, amenities, and rules'
+      subTitle: 'දේපල විස්තර share කරන්න',
+      description: 'Provide photos, location (coordinates), rent amount, amenities, and rules',
+      subDescription: 'photos, location, rent එක, තියෙන පහසුකම් සහ rules ටික අපට එවන්න'
     },
     {
       title: 'Verification',
-      description: 'Our team will verify the information and may request additional details'
+      subTitle: 'තොරතුරු check කිරීම',
+      description: 'Our team will verify the information and may request additional details',
+      subDescription: 'අපේ ටීම් එක තොරතුරු check කරලා, අවශ්‍ය නම් අමතර විස්තර ඉල්ලයි'
     },
     {
       title: 'Go Live',
-      description: 'Your listing will be published and visible to thousands of students'
+      subTitle: 'Live කරන්න',
+      description: 'Your listing will be published and visible to thousands of students',
+      subDescription: 'ඔබගේ listing එක publish කරලා සිසුන් දහස් ගණනකට පෙන්නයි'
     }
   ];
 
@@ -30,11 +38,17 @@ const ListWithUs = () => {
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-12"
         >
-          <h1 className="text-4xl md:text-5xl font-bold gradient-text mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold gradient-text mb-2">
             List Your Property
           </h1>
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-700 mb-4">
+            ඔබගේ දේපල ලිස්ට් කරන්න
+          </h2>
           <p className="text-gray-600 text-lg">
             Reach thousands of university students looking for boarding places
+          </p>
+          <p className="text-gray-600 text-lg">
+            බෝඩිං හොයන විශ්වවිද්‍යාල සිසුන් දහස් ගණනකට ළඟා වෙන්න
           </p>
         </motion.div>
 
@@ -52,8 +66,14 @@ const ListWithUs = () => {
                 {index + 1}
               </div>
               <div>
-                <h3 className="text-xl font-bold text-gray-900 mb-2">{step.title}</h3>
+                <h3 className="text-xl font-bold text-gray-900">
+                  {step.title}
+                </h3>
+                <h4 className="text-lg font-semibold text-primary-600 mb-2">
+                  {step.subTitle}
+                </h4>
                 <p className="text-gray-600">{step.description}</p>
+                <p className="text-gray-500 mt-1">{step.subDescription}</p>
               </div>
             </motion.div>
           ))}
@@ -109,11 +129,11 @@ const ListWithUs = () => {
             <div className="pt-6 border-t border-gray-200 space-y-2">
               <div className="flex items-center justify-center space-x-2 text-gray-600">
                 <FiMail />
-                <span>admin@unibordima.lk</span>
+                <span>uniboardimalk@gmail.com</span>
               </div>
               <div className="flex items-center justify-center space-x-2 text-gray-600">
                 <FiPhone />
-                <span>+94 11 234 5678</span>
+                <span> +94-714601405</span>
               </div>
             </div>
           </div>

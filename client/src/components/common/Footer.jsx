@@ -8,7 +8,7 @@ const Footer = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
           <div className="space-y-4">
-            <h3 className="text-xl font-bold">UniBordima.lk</h3>
+            <h3 className="text-xl font-bold">UniBoardima.lk</h3>
             <p className="text-gray-400 text-sm">
               Your trusted platform for finding quality boarding accommodations near universities.
             </p>
@@ -47,11 +47,11 @@ const Footer = () => {
               </li>
               <li className="flex items-center space-x-2 text-gray-400 text-sm">
                 <FiPhone size={16} />
-                <span>+94 11 234 5678</span>
+                <span>+94-714601405</span>
               </li>
               <li className="flex items-center space-x-2 text-gray-400 text-sm">
                 <FiMail size={16} />
-                <span>info@unibordima.lk</span>
+                <span>uniboardimalk@gmail.com</span>
               </li>
             </ul>
           </div>

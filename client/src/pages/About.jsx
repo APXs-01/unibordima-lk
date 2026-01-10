@@ -11,57 +11,50 @@ const About = () => {
           className="bg-white rounded-2xl shadow-xl p-8 md:p-12"
         >
           <h1 className="text-4xl font-bold gradient-text mb-6">
-            About UniBordima.lk
+            UniBoardima.lk ගැන
           </h1>
 
           <div className="space-y-6 text-gray-700 leading-relaxed">
             <p className="text-lg">
-              UniBordima.lk is a student-run platform designed to help university students
-              find safe, affordable, and convenient boarding accommodations near their campuses.
+              UniBordima.lk කියන්නේ කැම්පස් එකට ලඟින් හොඳ, ආරක්ෂිත, අඩු වියදමක බෝඩිං / නවාතැන් හොයාගන්න සිසුන්ට ලේසි කරන්න තමයි මේක හදලා තියෙන්නේ.
             </p>
 
             <p>
-              We understand the challenges students face when searching for boarding places -
-              from verifying authenticity to comparing prices and locations. That's why we
-              created a centralized platform where students can browse verified listings,
-              read authentic reviews, and connect directly with landlords.
+              බෝඩිං එකක් හොයද්දි අපි හැමෝම මුහුණ දෙන ප්‍රශ්න තියෙනවානේ.
+              “මේක ඇත්තද?”, “මිල වැඩියිද?”, “කැම්පස් එකට කොච්චර දුරද?” වගේ දේවල්.
+            </p>
+
+            <p>
+              UniBoardima.lk එකෙන් ඔයාට බෝඩිං ලැයිස්තු බලන්න,
+              අනිත් සිසුන් දාලා තියෙන අදහස් කියවන්න,
+              නිවාස හිමියන්ට සෘජුව WhatsApp එකෙන් කතා කරන්න පුළුවන්.
             </p>
 
             <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">
-              Our Mission
+              අපේ අරමුණ
             </h2>
             <p>
-              To simplify the boarding search process for university students across Sri Lanka
-              and create a trusted community where students can make informed decisions about
-              their accommodation.
+              ශ්‍රී ලංකාවේ විශ්වවිද්‍යාල සිසුන්ට බෝඩිං හොයන එක stress එකක් නොවෙලා,
+              ලේසි සහ විශ්වාසෙන් කරගන්න පුළුවන් දෙයක් කරන්නයි අපේ අරමුණ.
             </p>
 
             <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">
-              Features
+              UniBoardima.lk එකෙන් ඔයාට කරන්න පුළුවන් දේවල්
             </h2>
-            <ul className="list-disc list-inside space-y-2">
-              <li>Advanced search with filters by price, location, and amenities</li>
-              <li>Integrated Google Maps for precise locations</li>
-              <li>Direct WhatsApp contact with landlords</li>
-              <li>Student reviews and ratings</li>
-              <li>Verified listings by our admin team</li>
+            <ul className="list-disc list-inside space-y-3">
+              <li>මිල, ස්ථානය, පහසුකම් අනුව බෝඩිං හොයන්න</li>
+              <li>Google Maps එකෙන් බෝඩිං තියෙන තැන හරියට බලන්න</li>
+              <li>නිවාස හිමියන්ට WhatsApp එකෙන් direct කතා කරන්න</li>
+              <li>අනිත් සිසුන් දාන reviews සහ ratings බලන්න</li>
+              <li>අපේ team එකෙන් check කරපු බෝඩිං ලැයිස්තු බලන්න</li>
             </ul>
-
-            <div className="bg-gradient-to-r from-primary-50 to-secondary-50 p-6 rounded-xl mt-8">
-              <h3 className="text-xl font-bold mb-2">Academic Project</h3>
-              <p>
-                This platform is developed as part of IT2080 - IT PROJECT course at
-                Sri Lanka Institute of Information Technology (SLIIT) for the academic
-                year 2025, Year 2 Semester 2.
-              </p>
-            </div>
 
             <div className="mt-8 pt-8 border-t border-gray-200">
               <h3 className="text-xl font-bold mb-4">Contact Us</h3>
               <p>
-                For inquiries, partnerships, or support:<br />
-                Email: info@unibordima.lk<br />
-                Phone: +94 11 234 5678
+                වැඩි විස්තර සඳහා:<br />
+                Email: uniboardimalk@gmail.com<br />
+                Phone:  +94-714601405
               </p>
             </div>
           </div>

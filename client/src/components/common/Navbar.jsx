@@ -30,7 +30,7 @@ const Navbar = () => {
           <div className="flex items-center">
             <Link to="/" className="flex items-center space-x-2">
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <span className="text-2xl md:text-3xl font-bold gradient-text">UniBordima</span>
+                <span className="text-2xl md:text-3xl font-bold gradient-text">UniBoardima</span>
                 <span className="text-primary-600 ml-1 font-semibold">.lk</span>
               </motion.div>
             </Link>
