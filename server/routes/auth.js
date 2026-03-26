@@ -3,16 +3,18 @@ const router = express.Router();
 const { protect } = require('../middleware/auth');
 const {
   register,
+  verifyOtp,
   login,
   getMe,
   updateProfile,
   changePassword,
-  toggleSavedListing, // <--- Added
-  getSavedListings    // <--- Added
+  toggleSavedListing,
+  getSavedListings
 } = require('../controllers/authController');
 
 // Public routes
 router.post('/register', register);
+router.post('/verify-otp', verifyOtp);
 router.post('/login', login);
 
 // Protected routes

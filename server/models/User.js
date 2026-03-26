@@ -61,6 +61,14 @@ const userSchema = new mongoose.Schema({
     type: Boolean,
     default: false
   },
+  otpCode: {
+    type: String,
+    select: false
+  },
+  otpExpire: {
+    type: Date,
+    select: false
+  },
   createdAt: {
     type: Date,
     default: Date.now

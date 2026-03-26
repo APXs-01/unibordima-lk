@@ -25,7 +25,7 @@ app.use('/api/', limiter);
 
 // CORS configuration
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:3000',
+  origin: process.env.CLIENT_URL || 'http://localhost:3006',
   credentials: true,
 }));
 
@@ -71,7 +71,7 @@ app.use((req, res) => {
   });
 });
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5037;
 
 app.listen(PORT, () => {
   console.log(`🚀 Server running on port ${PORT}`);

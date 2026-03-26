@@ -1,6 +1,10 @@
 const User = require('../models/User');
+const { sendOtpEmail } = require('../config/email');
 // Ensure Listing model is registered if populated
-// const Listing = require('../models/Listing'); 
+// const Listing = require('../models/Listing');
+
+// Generate a 6-digit OTP
+const generateOtp = () => Math.floor(100000 + Math.random() * 900000).toString();
 
 /**
  * @desc    Register new user
@@ -11,31 +15,111 @@ exports.register = async (req, res) => {
   try {
     const { name, email, password, phone, university, studentId } = req.body;
 
-    // Check if user already exists
+    // Check if user already exists (verified)
     const existingUser = await User.findOne({ email });
-    if (existingUser) {
+    if (existingUser && existingUser.isVerified) {
       return res.status(400).json({
         status: 'error',
         message: 'User with this email already exists'
       });
     }
 
-    // Create user
-    const user = await User.create({
-      name,
-      email,
-      password,
-      phone,
-      university,
-      studentId
-    });
+    const otp = generateOtp();
+    const otpExpire = new Date(Date.now() + 10 * 60 * 1000); // 10 minutes
 
-    // Generate token
-    const token = user.generateAuthToken();
+    if (existingUser && !existingUser.isVerified) {
+      // Re-send OTP for unverified account
+      existingUser.otpCode = otp;
+      existingUser.otpExpire = otpExpire;
+      await existingUser.save({ validateBeforeSave: false });
+    } else {
+      // Create new unverified user
+      await User.create({
+        name,
+        email,
+        password,
+        phone,
+        university,
+        studentId,
+        isVerified: false,
+        otpCode: otp,
+        otpExpire,
+      });
+    }
+
+    await sendOtpEmail(email, otp, name || existingUser?.name);
 
     res.status(201).json({
       status: 'success',
-      message: 'Registration successful',
+      message: 'OTP sent to your email. Please verify to complete registration.',
+      data: { email }
+    });
+
+  } catch (error) {
+    res.status(500).json({
+      status: 'error',
+      message: error.message
+    });
+  }
+};
+
+/**
+ * @desc    Verify email OTP
+ * @route   POST /api/auth/verify-otp
+ * @access  Public
+ */
+exports.verifyOtp = async (req, res) => {
+  try {
+    const { email, otp } = req.body;
+
+    if (!email || !otp) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Email and OTP are required'
+      });
+    }
+
+    const user = await User.findOne({ email }).select('+otpCode +otpExpire');
+
+    if (!user) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'No registration found for this email'
+      });
+    }
+
+    if (user.isVerified) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Email already verified'
+      });
+    }
+
+    if (!user.otpCode || user.otpCode !== otp) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'Invalid OTP'
+      });
+    }
+
+    if (user.otpExpire < new Date()) {
+      return res.status(400).json({
+        status: 'error',
+        message: 'OTP has expired. Please register again to get a new OTP.'
+      });
+    }
+
+    // Mark verified and clear OTP
+    user.isVerified = true;
+    user.otpCode = undefined;
+    user.otpExpire = undefined;
+    await user.save({ validateBeforeSave: false });
+
+    const token = user.generateAuthToken();
+
+    res.status(200).json({
+      status: 'success',
+      message: 'Email verified successfully!',
       data: {
         user: {
           id: user._id,
@@ -89,6 +173,16 @@ exports.login = async (req, res) => {
       return res.status(401).json({
         status: 'error',
         message: 'Invalid credentials'
+      });
+    }
+
+    // Block unverified accounts
+    if (!user.isVerified) {
+      return res.status(403).json({
+        status: 'error',
+        message: 'Please verify your email before logging in.',
+        requiresVerification: true,
+        email: user.email
       });
     }
 

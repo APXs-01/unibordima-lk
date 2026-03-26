@@ -59,18 +59,30 @@ export const AuthProvider = ({ children }) => {
   const register = async (userData) => {
     try {
       const response = await authAPI.register(userData);
-      const { token, user } = response.data.data;
-      
-      localStorage.setItem('token', token);
-      localStorage.setItem('user', JSON.stringify(user));
-      
-      setUser(user);
-      setIsAuthenticated(true);
-      
-      toast.success('Registration successful!');
-      return { success: true, user };
+      toast.success('OTP sent! Check your email.');
+      return { success: true, requiresVerification: true, email: response.data.data.email };
     } catch (error) {
       const message = error.response?.data?.message || 'Registration failed';
+      toast.error(message);
+      return { success: false, error: message };
+    }
+  };
+
+  const verifyOtp = async (email, otp) => {
+    try {
+      const response = await authAPI.verifyOtp({ email, otp });
+      const { token, user } = response.data.data;
+
+      localStorage.setItem('token', token);
+      localStorage.setItem('user', JSON.stringify(user));
+
+      setUser(user);
+      setIsAuthenticated(true);
+
+      toast.success('Email verified! Welcome to UniBordima.lk');
+      return { success: true };
+    } catch (error) {
+      const message = error.response?.data?.message || 'Verification failed';
       toast.error(message);
       return { success: false, error: message };
     }
@@ -90,6 +102,7 @@ export const AuthProvider = ({ children }) => {
     isAuthenticated,
     login,
     register,
+    verifyOtp,
     logout,
   };
 
